@@ -51,10 +51,10 @@ export default class FeedViewPlugin extends Plugin {
 		this.app.workspace.onLayoutReady(() => rebuildRememberedLeaves(this.app));
 	}
 
-	/** Creates a Base with a Feed view of `folder`, in the "New feed folder" setting's folder. */
+	/** Creates a Base with a Feed view of `folder`, in the "Folder for new bases" setting's folder. */
 	async createFeed(folder: TFolder) {
 		try {
-			await createFeedForFolder(this.app, folder, this.settings.newFeedFolder);
+			await createFeedForFolder(this.app, folder, this.settings.newBaseFolder);
 		} catch (error) {
 			console.error("[feed-view] Couldn't create the feed.", error);
 			new Notice("Couldn't create the feed. See the console for details.");

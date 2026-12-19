@@ -19,10 +19,10 @@ export function buildFeedBase(folderPath: string, viewType: string, viewName = "
 }
 
 /**
- * Normalizes the "New feed folder" setting: trims spaces and slashes, so the
+ * Normalizes the "Folder for new bases" setting: trims spaces and slashes, so the
  * vault root is always `""`.
  */
-export function parseFeedFolder(raw: unknown): string {
+export function parseBaseFolder(raw: unknown): string {
 	if (typeof raw !== "string") return "";
 	return raw.trim().replace(/^\/+|\/+$/g, "");
 }

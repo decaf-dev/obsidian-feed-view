@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { buildFeedBase, parseFeedFolder } from "../src/model/newFeed";
+import { buildFeedBase, parseBaseFolder } from "../src/model/newFeed";
 
 describe("buildFeedBase", () => {
 	test("filters every view to the folder", () => {
@@ -27,14 +27,14 @@ describe("buildFeedBase", () => {
 	});
 });
 
-describe("parseFeedFolder", () => {
+describe("parseBaseFolder", () => {
 	test("vault root is empty", () => {
-		expect(parseFeedFolder(undefined)).toBe("");
-		expect(parseFeedFolder("/")).toBe("");
-		expect(parseFeedFolder(42)).toBe("");
+		expect(parseBaseFolder(undefined)).toBe("");
+		expect(parseBaseFolder("/")).toBe("");
+		expect(parseBaseFolder(42)).toBe("");
 	});
 
 	test("trims spaces and slashes", () => {
-		expect(parseFeedFolder(" /Feeds/Daily/ ")).toBe("Feeds/Daily");
+		expect(parseBaseFolder(" /Feeds/Daily/ ")).toBe("Feeds/Daily");
 	});
 });

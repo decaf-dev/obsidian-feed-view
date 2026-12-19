@@ -2,7 +2,7 @@ import { PluginSettingTab, type SettingDefinitionItem } from "obsidian";
 import { DEFAULT_MODE, type FeedMode } from "./constants";
 import type FeedViewPlugin from "./main";
 import { parseFeedMode } from "./model/mode";
-import { parseFeedFolder } from "./model/newFeed";
+import { parseBaseFolder } from "./model/newFeed";
 import {
 	CUSTOM_WIDTH_STEP,
 	MAX_CUSTOM_WIDTH,
@@ -41,7 +41,7 @@ export interface FeedViewSettings {
 	 */
 	showFrontmatter: boolean;
 	/** Where "New base with feed view" (folder right-click menu) saves new Bases. `""` is the vault root. */
-	newFeedFolder: string;
+	newBaseFolder: string;
 }
 
 export const DEFAULT_SETTINGS: FeedViewSettings = {
@@ -53,7 +53,7 @@ export const DEFAULT_SETTINGS: FeedViewSettings = {
 	replyButtons: true,
 	showTimestamp: true,
 	showFrontmatter: true,
-	newFeedFolder: "",
+	newBaseFolder: "",
 };
 
 /** Fills in defaults and corrects stored values that are out of range or unknown. */
@@ -63,7 +63,7 @@ export function parseSettings(raw: unknown): FeedViewSettings {
 	settings.defaultMode = parseFeedMode(stored.defaultMode);
 	settings.width = parseWidthMode(stored.width);
 	settings.customWidth = parseCustomWidth(stored.customWidth);
-	settings.newFeedFolder = parseFeedFolder(stored.newFeedFolder);
+	settings.newBaseFolder = parseBaseFolder(stored.newBaseFolder);
 	return settings;
 }
 
@@ -116,12 +116,12 @@ export class FeedViewSettingTab extends PluginSettingTab {
 						control: { type: "toggle", key: "showFrontmatter", defaultValue: DEFAULT_SETTINGS.showFrontmatter },
 					},
 					{
-						name: "New feed folder",
+						name: "Folder for new bases",
 						desc: "Where New base with feed view, in a folder's right-click menu, saves the new Base. Leave empty for the vault root.",
 						control: {
 							type: "folder",
-							key: "newFeedFolder",
-							defaultValue: DEFAULT_SETTINGS.newFeedFolder,
+							key: "newBaseFolder",
+							defaultValue: DEFAULT_SETTINGS.newBaseFolder,
 							placeholder: "Vault root",
 						},
 					},
