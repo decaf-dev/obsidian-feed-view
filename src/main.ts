@@ -1,7 +1,8 @@
-import { Plugin, type WorkspaceLeaf } from "obsidian";
+import { Notice, Plugin, TFolder, type WorkspaceLeaf } from "obsidian";
 import { FEED_VIEW_TYPE } from "./constants";
 import { FeedBasesView } from "./obsidian/FeedBasesView";
 import { findLeafContaining } from "./obsidian/foldStore";
+import { createFeedForFolder } from "./obsidian/newFeed";
 import { rebuildLeaf, rebuildRememberedLeaves, rememberLeavesToRebuild } from "./obsidian/internal/workspace";
 import { ReplyIndex } from "./obsidian/ReplyIndex";
 import { DEFAULT_SETTINGS, FeedViewSettingTab, parseSettings, type FeedViewSettings } from "./settings";
@@ -33,8 +34,31 @@ export default class FeedViewPlugin extends Plugin {
 			return;
 		}
 
+		this.registerEvent(
+			this.app.workspace.on("file-menu", (menu, file) => {
+				if (!(file instanceof TFolder)) return;
+				menu.addItem((item) =>
+					item
+						.setTitle("New base with feed view")
+						.setIcon("lucide-newspaper")
+						.setSection("action")
+						.onClick(() => void this.createFeed(file))
+				);
+			})
+		);
+
 		// after a reload or re-enable, bring back the feeds the last unload took down
 		this.app.workspace.onLayoutReady(() => rebuildRememberedLeaves(this.app));
+	}
+
+	/** Creates a Base with a Feed view of `folder`, in the "New feed folder" setting's folder. */
+	async createFeed(folder: TFolder) {
+		try {
+			await createFeedForFolder(this.app, folder, this.settings.newFeedFolder);
+		} catch (error) {
+			console.error("[feed-view] Couldn't create the feed.", error);
+			new Notice("Couldn't create the feed. See the console for details.");
+		}
 	}
 
 	async loadSettings() {

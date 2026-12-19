@@ -133,7 +133,7 @@ Feed View never writes to your `.base` files. Each kind of data has one place:
 | --- | --- |
 | Reply links | the reply note's frontmatter |
 | Anything per Base or per view (fold state) | the vault's local storage, on this device |
-| Plugin-wide settings | the plugin's `data.json` |
+| Plugin-wide settings (including New feed folder) | the plugin's `data.json` |
 | Filters, sort, visible properties | the `.base` file, saved by Bases itself |
 
 **In notes:** a reply note has one extra frontmatter property:
@@ -146,7 +146,7 @@ reply: "[[Original note]]"
 
 `reply` always points at the thread's top note. Replies are found anywhere in the vault, so a reply still shows under its note even if the Base's filters would exclude the reply itself.
 
-**In the `.base` file:** nothing from Feed View. The feed reads the Base's sort, visible properties and view name, but never adds its own keys.
+**In the `.base` file:** nothing from Feed View. The feed reads the Base's sort, visible properties and view name, but never adds its own keys. The one exception is **New base with feed view** in a folder's right-click menu: it writes a brand-new `.base` file with a Feed view and a filter for that folder (`file.inFolder(...)`), which applies to every view in the Base. It never changes an existing `.base` file. The new file goes in the folder set in **New feed folder** (the vault root by default).
 
 **On this device only:** fold state (which notes are folded; none by default) is kept in the vault's local storage, keyed by the Base and view name. Folding never changes a file and isn't synced.
 

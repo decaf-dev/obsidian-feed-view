@@ -2,6 +2,7 @@ import { PluginSettingTab, type SettingDefinitionItem } from "obsidian";
 import { DEFAULT_MODE, type FeedMode } from "./constants";
 import type FeedViewPlugin from "./main";
 import { parseFeedMode } from "./model/mode";
+import { parseFeedFolder } from "./model/newFeed";
 import {
 	CUSTOM_WIDTH_STEP,
 	MAX_CUSTOM_WIDTH,
@@ -39,6 +40,8 @@ export interface FeedViewSettings {
 	 * the Base's Properties menu are shown either way.
 	 */
 	showFrontmatter: boolean;
+	/** Where "New base with feed view" (folder right-click menu) saves new Bases. `""` is the vault root. */
+	newFeedFolder: string;
 }
 
 export const DEFAULT_SETTINGS: FeedViewSettings = {
@@ -50,6 +53,7 @@ export const DEFAULT_SETTINGS: FeedViewSettings = {
 	replyButtons: true,
 	showTimestamp: true,
 	showFrontmatter: true,
+	newFeedFolder: "",
 };
 
 /** Fills in defaults and corrects stored values that are out of range or unknown. */
@@ -59,6 +63,7 @@ export function parseSettings(raw: unknown): FeedViewSettings {
 	settings.defaultMode = parseFeedMode(stored.defaultMode);
 	settings.width = parseWidthMode(stored.width);
 	settings.customWidth = parseCustomWidth(stored.customWidth);
+	settings.newFeedFolder = parseFeedFolder(stored.newFeedFolder);
 	return settings;
 }
 
@@ -109,6 +114,16 @@ export class FeedViewSettingTab extends PluginSettingTab {
 						name: "Show frontmatter",
 						desc: "Show each note's properties on its card. You still need to turn on the properties you want in the Base's Properties menu.",
 						control: { type: "toggle", key: "showFrontmatter", defaultValue: DEFAULT_SETTINGS.showFrontmatter },
+					},
+					{
+						name: "New feed folder",
+						desc: "Where New base with feed view, in a folder's right-click menu, saves the new Base. Leave empty for the vault root.",
+						control: {
+							type: "folder",
+							key: "newFeedFolder",
+							defaultValue: DEFAULT_SETTINGS.newFeedFolder,
+							placeholder: "Vault root",
+						},
 					},
 				],
 			},
